@@ -1,10 +1,11 @@
 import React, { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { readDeck } from "../../utils/api";
 import DeckCard from "./DeckCard";
 
 function Deck({deleteDeck, deck, setDeck}) {
   const { deckId } = useParams();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (deckId === undefined) return;
@@ -14,6 +15,11 @@ function Deck({deleteDeck, deck, setDeck}) {
     }
     loadDeck();
   }, [deckId, setDeck])
+
+  function deleteDeckHandler() {
+    deleteDeck(deck.id);
+    navigate("/");
+  }
   
   if (Object.keys(deck).length === 0) return <p>Loading...</p>
   return (
@@ -26,7 +32,7 @@ function Deck({deleteDeck, deck, setDeck}) {
       <Link to={`/decks/${deckId}/edit`}><button>Edit</button></Link>
       <Link to={`/decks/${deckId}/study`}><button>Study</button></Link>
       <Link to={`/decks/${deckId}/cards/new`}><button>Add Cards</button></Link>
-      <button onClick={() => deleteDeck(deck.id)}>Delete</button>
+      <button onClick={deleteDeckHandler}>Delete</button>
       <h3>Cards</h3>
       <table>
         <tbody>

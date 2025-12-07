@@ -24,12 +24,13 @@ function Layout() {
   }, [])
 
   const deleteDeck = (idToDelete) => {
-    console.log(idToDelete);
-    setDecks((decks) => 
-      decks.filter((deck) =>
-        deck.id !== idToDelete
+    if (window.confirm("Delete this deck?\n\nYou will not be able to recover it.")) {
+      setDecks((decks) => 
+        decks.filter((deck) =>
+          deck.id !== idToDelete
+        )
       )
-    )
+    }
   }
 
   return (
