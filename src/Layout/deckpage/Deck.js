@@ -26,7 +26,7 @@ function Deck({deleteDeck, deck, setDeck}) {
       <Link to={`/decks/${deckId}/edit`}><button>Edit</button></Link>
       <Link to={`/decks/${deckId}/study`}><button>Study</button></Link>
       <Link to={`/decks/${deckId}/cards/new`}><button>Add Cards</button></Link>
-      <button onClick={() => deleteDeck(parseInt(deckId))}>Delete {deckId} (STILL NEEDS WORK)</button>
+      <button onClick={() => deleteDeck(parseInt(deck.id))}>Delete {deck.id} (STILL NEEDS WORK)</button>
       <h3>Cards</h3>
       <table>
         <tbody>

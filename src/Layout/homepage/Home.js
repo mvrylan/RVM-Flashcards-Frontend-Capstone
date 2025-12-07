@@ -10,7 +10,7 @@ function Home({decks, deleteDeck}) {
       <Link to="/decks/new"><button>Create Deck</button></Link>
       <ul>
         {decks.map((deck, index) => (
-          <DeckList key={index} deck={deck} deleteDeck={() => deleteDeck(index)} />
+          <DeckList key={index} deck={deck} deleteDeck={() => deleteDeck(deck.id)} />
         ))}
       </ul>
     </div>

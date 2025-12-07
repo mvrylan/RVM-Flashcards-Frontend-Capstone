@@ -23,11 +23,11 @@ function Layout() {
     loadDecks();
   }, [])
 
-  const deleteDeck = (indexToDelete) => {
-    console.log(indexToDelete);
+  const deleteDeck = (idToDelete) => {
+    console.log(idToDelete);
     setDecks((decks) => 
-      decks.filter((deck, index) =>
-        index !== indexToDelete
+      decks.filter((deck) =>
+        deck.id !== idToDelete
       )
     )
   }
