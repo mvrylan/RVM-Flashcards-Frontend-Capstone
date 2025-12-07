@@ -13,6 +13,7 @@ import EditDeck from "./editdeckpage/EditDeck";
 
 function Layout() {
   const [decks, setDecks] = useState([]);
+  const [deck, setDeck] = useState({});
   
   useEffect(() => {
     async function loadDecks() {
@@ -24,8 +25,8 @@ function Layout() {
 
   const deleteDeck = (indexToDelete) => {
     console.log(indexToDelete);
-    setDecks((currentDecks) => 
-      currentDecks.filter((deck, index) =>
+    setDecks((decks) => 
+      decks.filter((deck, index) =>
         index !== indexToDelete
       )
     )
@@ -38,7 +39,7 @@ function Layout() {
         {/* TODO: Implement the screen starting here */}
         <Routes>
           <Route path="/" element={<Home decks={decks} deleteDeck={deleteDeck} setDecks={setDecks}/>} />
-          <Route path="/decks/:deckId/study" element={<Study />} />
+          <Route path="/decks/:deckId/study" element={<Study deck={deck} setDeck={setDeck} />} />
           <Route path="/decks/new" element={<CreateDeck />} />
           <Route path="/decks/:deckId" element={<Deck deleteDeck={deleteDeck} />} />
           <Route path="/decks/:deckId/edit" element={<EditDeck />} />
