@@ -1,11 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { readDeck } from "../../utils/api";
 import DeckCard from "./DeckCard";
 
-function Deck({deleteDeck}) {
-  const [deck, setDeck] = useState({});
-
+function Deck({deleteDeck, deck, setDeck}) {
   const { deckId } = useParams();
 
   useEffect(() => {
@@ -15,7 +13,7 @@ function Deck({deleteDeck}) {
       setDeck(response);
     }
     loadDeck();
-  }, [deckId])
+  }, [deckId, setDeck])
   
   if (Object.keys(deck).length === 0) return <p>Loading...</p>
   return (

@@ -41,8 +41,8 @@ function Layout() {
           <Route path="/" element={<Home decks={decks} deleteDeck={deleteDeck} setDecks={setDecks}/>} />
           <Route path="/decks/:deckId/study" element={<Study deck={deck} setDeck={setDeck} />} />
           <Route path="/decks/new" element={<CreateDeck />} />
-          <Route path="/decks/:deckId" element={<Deck deleteDeck={deleteDeck} />} />
-          <Route path="/decks/:deckId/edit" element={<EditDeck />} />
+          <Route path="/decks/:deckId" element={<Deck deleteDeck={deleteDeck} deck={deck} setDeck={setDeck} />} />
+          <Route path="/decks/:deckId/edit" element={<EditDeck deck={deck} setDeck={setDeck} />} />
           <Route path="/decks/:deckId/cards/new" element={<AddCard />} />
           <Route path="/decks/:deckId/cards/:cardId/edit" element={<EditCard />} />
           <Route path="*" element={<NotFound />} />
