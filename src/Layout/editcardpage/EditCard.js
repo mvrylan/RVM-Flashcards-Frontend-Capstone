@@ -6,8 +6,8 @@ import CardForm from "../CardForm";
 
 function EditCard({card, setCard, deck, setDeck}) {
   const { deckId, cardId } = useParams();
-  const initialData = { front: card.front, back: card.back, id: card.id, deckId: card.deckId};
-  const [cardData, setCardData] = useState({...initialData});
+  const initialCardData = { front: card.front, back: card.back, id: card.id, deckId: card.deckId};
+  const [cardData, setCardData] = useState({...initialCardData});
 
   useEffect(() => {
     async function loadCardAndDeck() {

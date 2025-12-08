@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { createCard, readDeck } from "../../utils/api";
 import CardForm from "../CardForm";
 
-function AddCard({deck, setDeck}) {
+function AddCard({deck, setDeck, idCounter, setIdCounter}) {
   const {deckId} = useParams();
   const defaultData = { front: "", back: "" }
   const [cardData, setCardData] = useState({ ...defaultData });
@@ -21,8 +21,9 @@ function AddCard({deck, setDeck}) {
   const handleSubmit = (event) => {
     event.preventDefault();
     console.log(cardData);
-    const newCard = {...cardData, id: 21}
+    const newCard = {...cardData, id: idCounter}
     createCard(deckId, newCard);
+    setIdCounter(id => id + 1);
     setCardData({...defaultData});
   }
 

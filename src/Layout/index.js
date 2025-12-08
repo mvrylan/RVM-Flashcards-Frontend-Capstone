@@ -16,7 +16,7 @@ function Layout() {
   const [decks, setDecks] = useState([]);
   const [deck, setDeck] = useState({});
   const [card, setCard] = useState({});
-  const [idCounter, setIdCounter] = useState(3);
+  const [idCounter, setIdCounter] = useState(50);
   const navigate = useNavigate();
   
   useEffect(() => {
@@ -38,6 +38,7 @@ function Layout() {
   const changeDeck = async (formData) => {
     await updateDeck(formData);
     setDeck(formData);
+    console.log(formData);
     setDecks(prevDecks =>
       prevDecks.map(deck =>
         deck.id === formData.id ? (
@@ -72,7 +73,7 @@ function Layout() {
           <Route path="/decks/new" element={<CreateDeck addDeck={addDeck} />} />
           <Route path="/decks/:deckId" element={<Deck deleteDeck={removeDeck} deck={deck} setDeck={setDeck} />} />
           <Route path="/decks/:deckId/edit" element={<EditDeck deck={deck} setDeck={setDeck} changeDeck={changeDeck} />} />
-          <Route path="/decks/:deckId/cards/new" element={<AddCard deck={deck} setDeck={setDeck} />} />
+          <Route path="/decks/:deckId/cards/new" element={<AddCard deck={deck} setDeck={setDeck} idCounter={idCounter} setIdCounter={setIdCounter} />} />
           <Route path="/decks/:deckId/cards/:cardId/edit" element={<EditCard deck={deck} setDeck={setDeck} card={card} setCard={setCard} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

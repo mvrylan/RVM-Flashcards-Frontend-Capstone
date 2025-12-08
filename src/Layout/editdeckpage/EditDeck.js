@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { readDeck } from "../../utils/api";
 
 function EditDeck({deck, setDeck, changeDeck}) {
   const {deckId} = useParams();
-  const navigate = useNavigate();
   const initialDeckData = { name: deck.name, description: deck.description, id: deck.id, cards: deck.cards };
   const [formData, setFormData] = useState({...initialDeckData});
 

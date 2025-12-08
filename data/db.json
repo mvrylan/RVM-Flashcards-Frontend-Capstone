@@ -9,6 +9,26 @@
       "name": "React Router",
       "description": "React Router is a collection of navigational components that compose declaratively with your application.",
       "id": 2
+    },
+    {
+      "name": "Chainsaw Man",
+      "description": "I dont know if I loved it",
+      "id": 50
+    },
+    {
+      "name": "Your Lie in April",
+      "description": "Maybe best of all time? Certainly up there",
+      "id": 51
+    },
+    {
+      "name": "Blue Lock",
+      "description": "The idea is cool but I think its a little contrived and a bit bad",
+      "id": 52
+    },
+    {
+      "name": "Blue Box",
+      "description": "As typical as it comes, and yet SO GOOD (i was out for days)",
+      "id": 53
     }
   ],
   "cards": [
@@ -48,6 +68,48 @@
       "back": "b",
       "deckId": 1,
       "id": 7
+    },
+    {
+      "front": "Kousei",
+      "back": "Piano boi",
+      "id": 21,
+      "deckId": 51
+    },
+    {
+      "front": "adw",
+      "back": "dawd",
+      "id": 56,
+      "deckId": 51
+    },
+    {
+      "front": "vdrfv",
+      "back": "sdrv",
+      "id": 57,
+      "deckId": 51
+    },
+    {
+      "front": "asrvvv",
+      "back": "cxv",
+      "id": 58,
+      "deckId": 51
+    },
+    {
+      "front": "Kaori",
+      "back": "violent violinist gal (DECEASED)",
+      "id": 59,
+      "deckId": 51
+    },
+    {
+      "front": "idk",
+      "back": "who else?",
+      "id": 60,
+      "deckId": 51
+    },
+    {
+      "front": "the mom",
+      "back": "sure its sad but hitting your kid is always the WORST thing you could do",
+      "id": 61,
+      "deckId": 51
     }
   ]
 }
