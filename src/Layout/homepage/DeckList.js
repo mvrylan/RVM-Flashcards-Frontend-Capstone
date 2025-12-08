@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 function DeckList({ deck, deleteDeck }) {
+  if (deck.cards === undefined) return;
 
   return (
     <li style={{ listStyleType:"none" }}>

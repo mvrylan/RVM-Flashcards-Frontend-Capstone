@@ -1,13 +1,11 @@
-import React, { useId, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
-import { createDeck } from "../../utils/api";
-
-function CreateDeck() {
-  // const uniqueId = useId();
-  const navigate = useNavigate();
-  const defaultForm = { name: "", description: "", id: 11 };
+function CreateDeck({ addDeck }) {
+  const defaultForm = { name: "", description: "" };
   const [formData, setFormData] = useState({...defaultForm});
+
+
 
   const handleNameChange = ({target}) => {
     setFormData({
@@ -25,9 +23,8 @@ function CreateDeck() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    // console.log("Unique ID: ", uniqueId);
-    console.log("Submitted", formData);
-    createDeck(formData);
+    // console.log(formData);
+    addDeck(formData);
     setFormData({ ...defaultForm });
   }
   
