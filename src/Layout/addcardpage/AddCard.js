@@ -29,7 +29,7 @@ function AddCard({deck, setDeck}) {
   return (
     <div>
       <p><Link to="/">Home</Link> / <Link to={`/decks/${deckId}`}>{deck.name}</Link> / Add Card</p>
-      <h1>{deck.name}: Add Card</h1>
+      <h1>Add Card</h1>
       <CardForm handleSubmit={handleSubmit} cardData={cardData} setCardData={setCardData} />
     </div>
   )
