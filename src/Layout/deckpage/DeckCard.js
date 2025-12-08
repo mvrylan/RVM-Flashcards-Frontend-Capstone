@@ -15,7 +15,9 @@ function DeckCard({card, deckId}) {
       <tr>
         <td></td>
         <td>
-          <Link to={`/decks/${deckId}/cards/${card.id}/edit`}><button>Edit</button></Link>
+          <Link to={`/decks/${deckId}/cards/${card.id}/edit`}>
+            <button>Edit</button>
+          </Link>
           <button>Delete</button>
         </td>
       </tr>
