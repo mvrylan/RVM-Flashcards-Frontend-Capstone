@@ -16,14 +16,27 @@ function Layout() {
   const [decks, setDecks] = useState([]);
   const [deck, setDeck] = useState({});
   const [idCounter, setIdCounter] = useState(50);
-  const navigate = useNavigate();
   
+  const navigate = useNavigate();
+
   useEffect(() => {
+    const abortController = new AbortController();
+    const signal = abortController.signal;
     async function loadDecks() {
-      const response = await listDecks();
-      setDecks(response);
+      try {
+        const response = await listDecks(signal);
+        setDecks(response);
+      } catch (error) {
+        if (error.name === "AbortError") {
+          console.log("Aborted")
+        } else {
+          throw error;
+        }
+      }
     }
     loadDecks();
+
+    return () => abortController.abort();
   }, [setDecks])
 
   const addDeck = async (formData) => {
