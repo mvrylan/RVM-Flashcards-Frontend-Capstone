@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useNavigate } from "react-router-dom";
 import Header from "./Header";
 import NotFound from "./NotFound";
 import Home from "./homepage/Home";
@@ -16,6 +16,7 @@ function Layout() {
   const [decks, setDecks] = useState([]);
   const [deck, setDeck] = useState({});
   const [idCounter, setIdCounter] = useState(3);
+  const navigate = useNavigate();
   
   useEffect(() => {
     async function loadDecks() {
@@ -27,10 +28,10 @@ function Layout() {
 
   const addDeck = (formData) => {
     const newDeck = { ...formData, id: idCounter };
-    setIdCounter(idCounter => idCounter + 1);
     createDeck(newDeck);
     setDecks([...decks, newDeck]);
-    
+    setIdCounter(idCounter => idCounter + 1);
+    navigate(`/decks/${newDeck.id}`);
   }
   
   const removeDeck = (idToDelete) => {

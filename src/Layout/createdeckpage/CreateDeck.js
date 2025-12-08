@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 function CreateDeck({ addDeck }) {
-  const defaultForm = { name: "", description: "" };
+  const defaultForm = { name: "", description: "", cards: [] };
   const [formData, setFormData] = useState({...defaultForm});
 
 
