@@ -8,12 +8,24 @@ function Deck({deleteDeck, deck, setDeck}) {
   const navigate = useNavigate();
 
   useEffect(() => {
+    const abortController = new AbortController();
+    const signal = abortController.signal;
     if (deckId === undefined) return;
     async function loadDeck() {
-      const response = await readDeck(deckId);
-      setDeck(response);
+      try {
+        const response = await readDeck(deckId, signal);
+        setDeck(response);
+      } catch (error) {
+        if (error.name === "AbortError") {
+          console.log("Aborted");
+        } else {
+          throw error;
+        }
+      }
     }
     loadDeck();
+
+    return () => abortController.abort();
   }, [deckId, setDeck])
 
   function deleteDeckHandler() {

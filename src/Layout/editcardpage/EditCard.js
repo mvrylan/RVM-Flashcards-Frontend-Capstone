@@ -10,13 +10,25 @@ function EditCard({deck, setDeck}) {
   const [card, setCard] = useState({});
 
   useEffect(() => {
+    const abortController = new AbortController();
+    const signal = abortController.signal;
     async function loadCardAndDeck() {
-      const response1 = await readDeck(deckId);
-      const response2 = await readCard(cardId);
-      setDeck(response1);
-      setCard(response2);
+      try {
+        const response1 = await readDeck(deckId, signal);
+        const response2 = await readCard(cardId, signal);
+        setDeck(response1);
+        setCard(response2);
+      } catch (error) {
+        if (error.name === "AbortError") {
+          console.log("Aborted");
+        } else {
+          throw error;
+        }
+      }
     }
     loadCardAndDeck();
+
+    return () => abortController.abort();
   }, [deckId, cardId, setCard, setDeck])
 
   const handleSubmit = (event) => {

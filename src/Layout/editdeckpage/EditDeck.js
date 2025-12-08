@@ -9,12 +9,24 @@ function EditDeck({deck, setDeck, changeDeck}) {
 
   useEffect(() => {
     if (deckId === undefined) return;
+    const abortController = new AbortController();
+    const signal = abortController.signal;
     async function loadDeck() {
-      const response = await readDeck(deckId);
-      setDeck(response);
-      setFormData(response);
+      try {
+        const response = await readDeck(deckId, signal);
+        setDeck(response);
+        setFormData(response);
+      } catch (error) {
+        if (error.name === "AbortError") {
+          console.log("Aborted");
+        } else {
+          throw error;
+        }
+      }
     }
     loadDeck();
+
+    return () => abortController.abort();
   }, [deckId, setDeck])
 
   const handleSubmit = (event) => {
