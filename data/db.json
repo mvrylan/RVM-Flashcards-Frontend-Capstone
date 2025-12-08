@@ -11,9 +11,9 @@
       "id": 2
     },
     {
-      "name": "EVEN MORE TEST",
-      "description": "avrsav",
-      "id": 52
+      "name": "asdf",
+      "description": "asdf",
+      "id": 50
     }
   ],
   "cards": [
@@ -55,40 +55,10 @@
       "id": 7
     },
     {
-      "front": "1",
-      "back": "1",
-      "id": 57,
-      "deckId": 52
-    },
-    {
-      "front": "2aw",
-      "back": "2",
-      "id": 58,
-      "deckId": 52
-    },
-    {
-      "front": "3",
-      "back": "3a",
-      "id": 59,
-      "deckId": 52
-    },
-    {
-      "front": "4",
-      "back": "4",
-      "id": 60,
-      "deckId": 52
-    },
-    {
-      "front": "5",
-      "back": "5",
-      "id": 61,
-      "deckId": 52
-    },
-    {
-      "front": "6",
-      "back": "6drg",
-      "id": 62,
-      "deckId": 52
+      "front": "awd",
+      "back": "awd",
+      "id": 51,
+      "deckId": 50
     }
   ]
 }
