@@ -10,7 +10,7 @@ import AddCard from "./addcardpage/AddCard";
 import EditCard from "./editcardpage/EditCard";
 import EditDeck from "./editdeckpage/EditDeck";
 
-import { createDeck, deleteDeck, listDecks } from "../utils/api";
+import { createDeck, deleteDeck, listDecks, updateDeck } from "../utils/api";
 
 function Layout() {
   const [decks, setDecks] = useState([]);
@@ -26,12 +26,27 @@ function Layout() {
     loadDecks();
   }, [setDecks])
 
-  const addDeck = (formData) => {
+  const addDeck = async (formData) => {
     const newDeck = { ...formData, id: idCounter };
-    createDeck(newDeck);
+    await createDeck(newDeck);
     setDecks([...decks, newDeck]);
     setIdCounter(idCounter => idCounter + 1);
     navigate(`/decks/${newDeck.id}`);
+  }
+
+  const changeDeck = async (formData) => {
+    await updateDeck(formData);
+    setDeck(formData);
+    setDecks(prevDecks =>
+      prevDecks.map(deck =>
+        deck.id === formData.id ? (
+          { ...deck, name: formData.name, description: formData.description }
+        ) : (
+          deck
+        )
+      )
+    )
+    navigate(`/decks/${formData.id}`);
   }
   
   const removeDeck = (idToDelete) => {
@@ -55,7 +70,7 @@ function Layout() {
           <Route path="/decks/:deckId/study" element={<Study deck={deck} setDeck={setDeck} />} />
           <Route path="/decks/new" element={<CreateDeck addDeck={addDeck} />} />
           <Route path="/decks/:deckId" element={<Deck deleteDeck={removeDeck} deck={deck} setDeck={setDeck} />} />
-          <Route path="/decks/:deckId/edit" element={<EditDeck deck={deck} setDeck={setDeck} />} />
+          <Route path="/decks/:deckId/edit" element={<EditDeck deck={deck} setDeck={setDeck} changeDeck={changeDeck} />} />
           <Route path="/decks/:deckId/cards/new" element={<AddCard />} />
           <Route path="/decks/:deckId/cards/:cardId/edit" element={<EditCard />} />
           <Route path="*" element={<NotFound />} />
