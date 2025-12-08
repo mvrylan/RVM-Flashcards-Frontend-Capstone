@@ -1,7 +1,9 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 function CardForm({handleSubmit, cardData, setCardData}) {
+  const { deckId } = useParams();
+
   const handleFrontChange = ({target}) => {
     setCardData({
       ...cardData,
@@ -39,7 +41,7 @@ function CardForm({handleSubmit, cardData, setCardData}) {
         />
       </label>
       <br />
-      <Link to={`/`}><button>Done</button></Link>
+      <Link to={`/decks/${deckId}`}><button>Cancel</button></Link>
       <button type="submit">Save</button>
     </form>
   )

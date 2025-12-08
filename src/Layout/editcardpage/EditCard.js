@@ -1,13 +1,12 @@
 import React, {useEffect, useState} from "react";
-
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { readCard, readDeck, updateCard } from "../../utils/api";
 import CardForm from "../CardForm";
 
 function EditCard({deck, setDeck}) {
   const { deckId, cardId } = useParams();
-  // const initialCardData = { front: card.front, back: card.back, id: card.id, deckId: card.deckId};
   const [card, setCard] = useState({});
+  const navigate = useNavigate();
 
   useEffect(() => {
     const abortController = new AbortController();
@@ -33,9 +32,8 @@ function EditCard({deck, setDeck}) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    console.log("CARD: ", card);
     updateCard(card);
-    console.log(card);
+    navigate(`/decks/${deckId}`);
   }
 
   return (
