@@ -9,11 +9,6 @@
       "name": "React Router",
       "description": "React Router is a collection of navigational components that compose declaratively with your application.",
       "id": 2
-    },
-    {
-      "name": "flippy",
-      "description": "mouse",
-      "id": 3
     }
   ],
   "cards": [
@@ -53,36 +48,6 @@
       "back": "b",
       "deckId": 1,
       "id": 7
-    },
-    {
-      "front": "aawdd",
-      "back": "acacc",
-      "id": 12,
-      "deckId": 3
-    },
-    {
-      "front": "asasevasv",
-      "back": "csth",
-      "id": 14,
-      "deckId": 3
-    },
-    {
-      "front": "I LOVE",
-      "back": "MY MOUSE",
-      "id": 15,
-      "deckId": 3
-    },
-    {
-      "front": "asdfasdf",
-      "back": "asdfasdf",
-      "id": 20,
-      "deckId": 3
-    },
-    {
-      "front": "awda",
-      "back": "xcgbt",
-      "id": 21,
-      "deckId": 3
     }
   ]
 }

@@ -17,7 +17,6 @@ function CardForm({handleSubmit, cardData, setCardData}) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>TEST FORM</h2>
       <label htmlFor="cardFront">
         Front
         <br />

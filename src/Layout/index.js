@@ -15,6 +15,7 @@ import { createDeck, deleteDeck, listDecks, updateDeck } from "../utils/api";
 function Layout() {
   const [decks, setDecks] = useState([]);
   const [deck, setDeck] = useState({});
+  const [card, setCard] = useState({});
   const [idCounter, setIdCounter] = useState(3);
   const navigate = useNavigate();
   
@@ -72,7 +73,7 @@ function Layout() {
           <Route path="/decks/:deckId" element={<Deck deleteDeck={removeDeck} deck={deck} setDeck={setDeck} />} />
           <Route path="/decks/:deckId/edit" element={<EditDeck deck={deck} setDeck={setDeck} changeDeck={changeDeck} />} />
           <Route path="/decks/:deckId/cards/new" element={<AddCard deck={deck} setDeck={setDeck} />} />
-          <Route path="/decks/:deckId/cards/:cardId/edit" element={<EditCard deck={deck} setDeck={setDeck} />} />
+          <Route path="/decks/:deckId/cards/:cardId/edit" element={<EditCard deck={deck} setDeck={setDeck} card={card} setCard={setCard} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
