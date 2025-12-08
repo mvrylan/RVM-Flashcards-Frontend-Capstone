@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { readDeck } from "../../utils/api";
+import DeckForm from "../DeckForm";
 
 function EditDeck({deck, setDeck, changeDeck}) {
   const {deckId} = useParams();
@@ -16,20 +17,6 @@ function EditDeck({deck, setDeck, changeDeck}) {
     loadDeck();
   }, [deckId, setDeck])
 
-  const handleDescriptionChange = ({target}) => {
-    setFormData({
-      ...formData,
-      [target.name]: target.value,
-    })
-  }
-
-  const handleNameChange = ({target}) => {
-    setFormData({
-      ...formData,
-      [target.name]: target.value,
-    })
-  }
-
   const handleSubmit = (event) => {
     event.preventDefault();
     console.log(formData);
@@ -40,35 +27,7 @@ function EditDeck({deck, setDeck, changeDeck}) {
     <div>
       <p><Link to="/">Home</Link> / <Link to={`/decks/${deckId}`}>{deck.name}</Link> / Edit Deck</p>
       <h1>Edit Deck</h1>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="deckName">
-          Name
-          <br />
-          <input
-            id="deckName"
-            type="text"
-            name="name"
-            onChange={handleNameChange}
-            value={formData.name}
-          />
-        </label>
-        <br />
-        <label htmlFor="deckDescription">
-          Description
-          <br />
-          <textarea
-            id="deckDescription"
-            name="description"
-            rows="3"
-            cols="30"
-            onChange={handleDescriptionChange}
-            value={formData.description}
-          />
-        </label>
-        <br />
-        <Link to={`/decks/${deckId}`}><button>Cancel</button></Link>
-        <button type="submit">Submit</button>
-      </form>
+      <DeckForm handleSubmit={handleSubmit} formData={formData} setFormData={setFormData} />
     </div>
   )
 }

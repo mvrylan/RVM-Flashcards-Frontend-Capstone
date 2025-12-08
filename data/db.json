@@ -12,7 +12,7 @@
     },
     {
       "name": "Dog",
-      "description": "Dog Deck",
+      "description": "Dog Deck Initasd",
       "id": 50
     },
     {
@@ -84,8 +84,26 @@
     },
     {
       "front": "Bull",
-      "back": "Dog, not frog",
+      "back": "Dog, not frog awd",
       "id": 56,
+      "deckId": 50
+    },
+    {
+      "front": "fdg",
+      "back": "dfg",
+      "id": 50,
+      "deckId": 50
+    },
+    {
+      "front": "asef",
+      "back": "asef",
+      "id": 51,
+      "deckId": 50
+    },
+    {
+      "front": "bsdbsd",
+      "back": "drsb",
+      "id": 52,
       "deckId": 50
     }
   ]
