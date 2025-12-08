@@ -11,18 +11,18 @@
       "id": 2
     },
     {
-      "name": "Dog",
-      "description": "Dog Deck Initasd",
+      "name": "Basic HTML",
+      "description": "HTML forms the basic structure and content of a webpage through use of elements",
       "id": 50
     },
     {
-      "name": "Cat",
-      "description": "Cat Deck",
+      "name": "Music",
+      "description": "Where sound and time meet to create art",
       "id": 51
     },
     {
-      "name": "THIS IS THE DECK I DIE",
-      "description": "what",
+      "name": "stroke",
+      "description": "hbsakdjrvbalisrfewf",
       "id": 52
     }
   ],
@@ -65,46 +65,88 @@
       "id": 7
     },
     {
-      "front": "Yorkshire",
-      "back": "Terrier",
+      "front": "Melody",
+      "back": "A sequence of notes that make a catchy line singable by one instrument",
       "id": 53,
-      "deckId": 50
+      "deckId": 51
     },
     {
-      "front": "Worcestershire",
-      "back": "Terrier",
+      "front": "Harmony",
+      "back": "When two or more voices join together",
       "id": 54,
-      "deckId": 50
+      "deckId": 51
     },
     {
-      "front": "awd",
-      "back": "awd",
+      "front": "Rhythm",
+      "back": "The cadence of time on which an instrument is playing",
       "id": 55,
-      "deckId": 50
+      "deckId": 51
     },
     {
-      "front": "Bull",
-      "back": "Dog, not frog awd",
+      "front": "Composition",
+      "back": "The core elements of music organized into a specific song",
       "id": 56,
-      "deckId": 50
+      "deckId": 51
     },
     {
-      "front": "fdg",
-      "back": "dfg",
-      "id": 50,
-      "deckId": 50
+      "front": "Arrangement",
+      "back": "The way instruments are organized along a composition, giving it more life and texture",
+      "id": 57,
+      "deckId": 51
     },
     {
-      "front": "asef",
-      "back": "asef",
-      "id": 51,
-      "deckId": 50
+      "front": "Performance",
+      "back": "A single or multiple musicians playing for an audience",
+      "id": 58,
+      "deckId": 51
     },
     {
-      "front": "bsdbsd",
-      "back": "drsb",
-      "id": 52,
-      "deckId": 50
+      "front": "Dynamics",
+      "back": "The intensity at which a performer/instrument is playing",
+      "id": 59,
+      "deckId": 51
+    },
+    {
+      "front": "i",
+      "back": "jsbhajsrg",
+      "id": 60,
+      "deckId": 52
+    },
+    {
+      "front": "think",
+      "back": "sariulabs",
+      "id": 61,
+      "deckId": 52
+    },
+    {
+      "front": "isa",
+      "back": "dsdaf",
+      "id": 62,
+      "deckId": 52
+    },
+    {
+      "front": "amaf",
+      "back": "sadfasvhba",
+      "id": 63,
+      "deckId": 52
+    },
+    {
+      "front": "haivnf",
+      "back": "asjhgasdva",
+      "id": 64,
+      "deckId": 52
+    },
+    {
+      "front": "aeaea",
+      "back": "arsbjkab",
+      "id": 65,
+      "deckId": 52
+    },
+    {
+      "front": "stronkulus",
+      "back": "...",
+      "id": 66,
+      "deckId": 52
     }
   ]
 }

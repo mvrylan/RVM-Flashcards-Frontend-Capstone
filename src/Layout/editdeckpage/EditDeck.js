@@ -5,14 +5,14 @@ import DeckForm from "../DeckForm";
 
 function EditDeck({deck, setDeck, changeDeck}) {
   const {deckId} = useParams();
-  const initialDeckData = { name: deck.name, description: deck.description, id: deck.id, cards: deck.cards };
-  const [formData, setFormData] = useState({...initialDeckData});
+  const [formData, setFormData] = useState({});
 
   useEffect(() => {
     if (deckId === undefined) return;
     async function loadDeck() {
       const response = await readDeck(deckId);
       setDeck(response);
+      setFormData(response);
     }
     loadDeck();
   }, [deckId, setDeck])
